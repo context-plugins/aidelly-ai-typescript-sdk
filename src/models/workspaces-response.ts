@@ -1,0 +1,24 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { dataWorkspacesResponseSchema, type DataWorkspacesResponse } from "./data-workspaces-response.js";
+
+export type WorkspacesResponse = {
+  /** @default true */
+  success?: true;
+  requestId: string;
+  data?: DataWorkspacesResponse;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const workspacesResponseSchema: Schema<WorkspacesResponse> = s.object<WorkspacesResponse>(
+  {
+    success: s.defaulted(s.literal(true), true),
+    requestId: s.string(),
+    data: s.optional(s.lazy(() => dataWorkspacesResponseSchema)),
+    _keysMap: {
+      requestId: "request_id",
+    },
+  },
+  { additionalProperties: s.json() },
+);

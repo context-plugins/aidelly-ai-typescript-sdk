@@ -1,0 +1,17 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { repurposeJobSchema, type RepurposeJob } from "./repurpose-job.js";
+
+export type DataRepurposeJobEnvelope = {
+  job: RepurposeJob;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const dataRepurposeJobEnvelopeSchema: Schema<DataRepurposeJobEnvelope> =
+  s.object<DataRepurposeJobEnvelope>(
+    {
+      job: repurposeJobSchema,
+    },
+    { additionalProperties: s.json() },
+  );
